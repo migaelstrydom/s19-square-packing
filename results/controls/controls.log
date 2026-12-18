@@ -1,0 +1,26 @@
+genuine cap_0: 956 records, 5530 bytes; engine RESULT INFEASIBLE nodes=1 dead=1 open=0 cuts=172 kills=146 splits=184 vfail=0; checker ACCEPT INFEASIBLE
+genuine cen: 13641 records, 234947 bytes; engine RESULT INFEASIBLE nodes=1 dead=1 open=0 cuts=10532 kills=465 splits=626 vfail=0; checker ACCEPT INFEASIBLE
+genuine hard: 95204 records, 1375174 bytes; engine RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=58773 kills=3667 splits=8364 vfail=0; checker ACCEPT INFEASIBLE
+genuine rows: 425086 records, 5977031 bytes; engine RESULT OPEN nodes=3 dead=0 open=2 cuts=246917 kills=8707 splits=43054 vfail=9; checker ACCEPT OPEN leaves=2
+PASS  cut shifted inward by 1% (cap_0): 172/172 rejected, 172 at the mutated record
+PASS  cut shifted inward by 1% (cen): 40/40 rejected, 40 at the mutated record
+PASS  cut checked against the wrong owner (cen): 40/40 rejected, 40 at the mutated record
+PASS  kill of a row that is not dead (cen): 44/44 rejected, 44 at the mutated record
+PASS  truncated certificate + DEAD + END(infeasible): 14/14 rejected at the DEAD record
+PASS  truncated byte stream (cen): 30/30 rejected
+PASS  position branch: children do not cover the parent (hard): 2/2 rejected
+PASS  row branch: children do not cover the parent (rows): 2/2 rejected, 2 at the mutated record
+PASS  dropped record (END count corrected): 86/90 rejected (the others only drop a restriction: still valid certificates, correctly accepted)
+       not rejected: cen: WCAP record 12763 dropped
+       not rejected: cen: CUT record 6481 dropped
+       not rejected: hard: WCAP record 83651 dropped
+       not rejected: hard: CUT record 58217 dropped
+PASS  dropped record (END count not corrected): 90/90 rejected
+INFO  random single-bit flips (cen): 173/200 rejected; accepted flips at bytes [65874, 221457, 131178, 152259, 34728, 41662, 33468, 101295, 161343, 139469, 126220, 94240, 115918, 9008, 232283, 224248, 66624, 185776, 14992, 68930, 29921, 163984, 134149, 204145, 43506, 1392, 172931]
+PASS  malformed inputs: trailing byte: REJECT, trailing END: REJECT, wrong instance: REJECT, wrong window: REJECT, empty input: REJECT, ABORT trace: REJECT
+PASS  positive: class W (wainwright19.json), RESTRICT 13:k:4121731:4266877: checker ACCEPT OPEN leaves=1; packing inside the checker's leaf boxes: True
+PASS  positive: class W (wainwright19.json), RESTRICT 13:k:4194304:4194305: checker ACCEPT OPEN leaves=1; packing inside the checker's leaf boxes: True
+PASS  positive: class W (wainwright19.json), RESTRICT 13:k:3980246:4408362,9:k:4121731:4266877: checker ACCEPT OPEN leaves=1; packing inside the checker's leaf boxes: True
+PASS  positive: class A (class_A_example.json), RESTRICT 13:k:4121731:4266877: checker ACCEPT OPEN leaves=1; packing inside the checker's leaf boxes: True
+PASS  positive: class W (wainwright19.json), RESTRICT 13:k:4194304:4266877: checker ACCEPT OPEN leaves=1; packing inside the checker's leaf boxes: True
+ALL CONTROLS PASSED

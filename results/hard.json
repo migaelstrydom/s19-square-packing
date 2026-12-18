@@ -1,0 +1,74 @@
+{
+"16631679": {
+"verdict": "INFEASIBLE",
+"engine": "RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=59845 kills=4930 splits=4440 vfail=0",
+"cert": {
+"sha256": "8c6aee0aa601390d30a9efbd8bf8baf28d5f91c2411162721fee6bb306fdcbf9",
+"records": 82644,
+"bytes": 1363198,
+"cpu_engine": 5.428,
+"cpu_check": 0.536,
+"checker": "ACCEPT INFEASIBLE"
+}
+},
+"16635774": {
+"verdict": "INFEASIBLE",
+"engine": "RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=51676 kills=3598 splits=4147 vfail=0",
+"cert": {
+"sha256": "1213c2d51feb7a0c28874a78453563c8e49da8d05722c6d1869cbb66809bb32b",
+"records": 70735,
+"bytes": 1164935,
+"cpu_engine": 3.317,
+"cpu_check": 0.395,
+"checker": "ACCEPT INFEASIBLE"
+}
+},
+"25020287": {
+"verdict": "INFEASIBLE",
+"engine": "RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=58773 kills=3667 splits=8364 vfail=0",
+"cert": {
+"sha256": "84ea110ec9773758a6ba910a1245a434d648d230fb8aa61309dc5ec697846e78",
+"records": 95203,
+"bytes": 1375174,
+"cpu_engine": 5.888,
+"cpu_check": 0.637,
+"checker": "ACCEPT INFEASIBLE"
+}
+},
+"29214591": {
+"verdict": "INFEASIBLE",
+"engine": "RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=51235 kills=3039 splits=4506 vfail=0",
+"cert": {
+"sha256": "7d2b74d1a6c3cb1bf6573e5e1a3db6904131651c8621b4beffa33585c6af2b9e",
+"records": 72560,
+"bytes": 1171325,
+"cpu_engine": 4.412,
+"cpu_check": 0.468,
+"checker": "ACCEPT INFEASIBLE"
+}
+},
+"33085311": {
+"verdict": "INFEASIBLE",
+"engine": "RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=63281 kills=2407 splits=8482 vfail=0",
+"cert": {
+"sha256": "05cbe896789748cb69f10fe19102979081f32a2ad99181c762021d12eb8f902b",
+"records": 99726,
+"bytes": 1475167,
+"cpu_engine": 6.353,
+"cpu_check": 0.66,
+"checker": "ACCEPT INFEASIBLE"
+}
+},
+"33146751": {
+"verdict": "INFEASIBLE",
+"engine": "RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=59636 kills=2642 splits=7941 vfail=0",
+"cert": {
+"sha256": "360269c0505835607ee0bc149f9268f58cf37bc25731753d25fece26fc5c25ea",
+"records": 93765,
+"bytes": 1385661,
+"cpu_engine": 5.263,
+"cpu_check": 0.584,
+"checker": "ACCEPT INFEASIBLE"
+}
+}
+}
