@@ -1,6 +1,7 @@
 """Upper bound s(19) <= 3 + 4 sqrt(2)/3: exact verification of Wainwright's packing in Q(sqrt 2).
 
 Every coordinate is p + q*sqrt(2) with rational p, q; all comparisons are exact."""
+if not __debug__: raise RuntimeError('the checks in this file are assert statements: do not run Python with -O or PYTHONOPTIMIZE')
 import json, sys, os
 from fractions import Fraction as Fr
 

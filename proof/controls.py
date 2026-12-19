@@ -10,6 +10,7 @@ rejection must come from the semantics, not from the count; the uncorrected vari
 Positive controls: on instances that admit a packing (Wainwright's pattern, and class A's alternative packing) the
 pipeline must never produce ACCEPT INFEASIBLE, and the checker's leaf boxes must contain the known packing exactly.
 """
+if not __debug__: raise RuntimeError('the checks in this file are assert statements: do not run Python with -O or PYTHONOPTIMIZE')
 import sys, os, json, random, subprocess, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'check'))
@@ -41,6 +42,8 @@ def check(inst, data, restrict=None, leaf=None):
     acc = [l for l in out.splitlines() if l.startswith('ACCEPT')]; rej = [l for l in out.splitlines() if l.startswith('REJECT')]
     if p.returncode == 0 and acc and not rej: return acc[0], None, acc[0]
     assert not acc, 'checker printed ACCEPT and failed'
+    if p.returncode != 2 or not rej:          # a crash or a missing verdict is not a rejection
+        raise RuntimeError(f'checker error (exit {p.returncode}, no clean REJECT): ' + out[-200:])
     line = rej[0] if rej else f'(exit {p.returncode}, no REJECT line) ' + out[-200:]
     m = re.search(r'record (\d+)', line)
     return 'REJECT', int(m.group(1)) if m else None, line

@@ -6,7 +6,9 @@
   and published this repository. Migael Strydom did not write the mathematics or the code, and has not
   checked either independently.
 
-No other person has contributed to, reviewed or verified this work.
+* **Nicholas Pilkington** ran the two external AI reviews of `v1.0` (see `reviews/`).
+
+No other person has contributed to this work, and no person has reviewed or verified it.
 
 ## AI assistance
 
@@ -22,8 +24,9 @@ checker, the controls, the internal audits and all of the text, including this f
 | two internal audits (soundness of the engine; the local inequality of `PROOF.md` §6) | Claude sub-agents of the main session | tier not recorded; their findings were fixed before the recorded run |
 
 Reasoning settings were not recorded. The audits above were made inside the project by the same
-family of systems: they are not independent reviews. No system of another family and no human expert
-has reviewed the argument or the code. `PROOF.md` §0 and §8 state what is and is not established.
+family of systems: they are not independent reviews. Two AI systems of other families (GPT Astra 6.3 and
+Gemini Neon) reviewed `v1.0` on 19 December 2026; their reports and what was done about each finding are
+in `reviews/`. No human expert has reviewed the argument or the code. `PROOF.md` §0 and §8 state what is and is not established.
 
 ## Prior work
 

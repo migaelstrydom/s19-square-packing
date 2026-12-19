@@ -16,6 +16,7 @@ Per run the certificate's SHA-256, record count and byte size and the CPU times 
   hard      classes left open by 'census': engine with position branching
   capture   the three deferred classes: angle windows of two squares are tiled; every node is infeasible or passes the endgame test
 """
+if not __debug__: raise RuntimeError('the checks in this file are assert statements: do not run Python with -O or PYTHONOPTIMIZE')
 import sys, os, math, subprocess, time, json, itertools, hashlib, threading, re
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -61,7 +62,9 @@ def sqx(inst, args, restrict=None, leaf=None, name=None, timeout=None):
     timed_out = []
     def kill():
         timed_out.append(1)
-        for p in (eng, chk): p.kill()
+        for p in (eng, chk):
+            try: p.kill()
+            except ProcessLookupError: pass          # already reaped
     timer = threading.Timer(timeout, kill) if timeout else None
     if timer: timer.start()
     errbuf = []; t_err = threading.Thread(target=lambda: errbuf.append(eng.stderr.read())); t_err.start()
@@ -73,12 +76,13 @@ def sqx(inst, args, restrict=None, leaf=None, name=None, timeout=None):
             if not b: break
             h.update(b); nbytes += len(b); chk.stdin.write(b)
             if store: store.stdin.write(b)
-    except BrokenPipeError: pass                     # the checker stopped reading (it rejects): the verdict says why
+    except BrokenPipeError:                          # the checker stopped reading (it rejects): the verdict says why.
+        eng.kill()                                   # Stop the engine, which would otherwise block on its full pipe.
     for f in [chk.stdin] + ([store.stdin] if store else []):
         try: f.close()
         except BrokenPipeError: pass
     cpu_e = _wait(eng); cpu_c = _wait(chk); t_err.join(); t_out.join()
-    if store: store.wait()
+    if store and store.wait() != 0: raise RuntimeError(f'CERT_STORE: zstd failed for {name} (exit {store.returncode}); the stored certificate is incomplete')
     if timer: timer.cancel()
     eout = errbuf[0].decode(errors='replace'); cout = outbuf[0].decode(errors='replace')
     res = [l for l in eout.splitlines() if l.startswith('RESULT')]; info = res[0] if res else 'NORESULT ' + eout[-200:]
@@ -96,7 +100,7 @@ def sqx(inst, args, restrict=None, leaf=None, name=None, timeout=None):
 # ------------------------------------------------------------------ steps
 def step_build():
     os.makedirs(os.path.join(ROOT, 'build'), exist_ok=True)
-    subprocess.run(['cc', '-O2', '-w', '-o', SQX, os.path.join(ROOT, 'src', 'sqx.c'), '-lm'], check=True); print('built', os.path.relpath(SQX, ROOT))
+    subprocess.run(['cc', '-O2', '-Wall', '-Wextra', '-o', SQX, os.path.join(ROOT, 'src', 'sqx.c'), '-lm'], check=True); print('built', os.path.relpath(SQX, ROOT))
     src = os.path.join(ROOT, 'check', 'sqcheck.c'); txt = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', open(src).read(), flags=re.S)   # code without comments
     assert not re.search(r'\b(float|double|long double)\b|math\.h|\bsqrt\b', txt), 'the checker must not use floating point'
     subprocess.run(['cc', '-O2', '-Wall', '-Wextra', '-o', SQCHECK, src], check=True); print('built', os.path.relpath(SQCHECK, ROOT))

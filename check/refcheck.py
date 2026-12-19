@@ -4,6 +4,7 @@ check/sqcheck.c (differential testing).  Not the checker of record; see proof/IN
 
     python check/refcheck.py INSTANCE TRACE [-r o:k:lo:hi,...] [-l LEAFFILE]
 """
+if not __debug__: raise RuntimeError('the checks in this file are assert statements: do not run Python with -O or PYTHONOPTIMIZE')
 import sys, math
 
 MD = 1 << 22; TWO61 = 1 << 61

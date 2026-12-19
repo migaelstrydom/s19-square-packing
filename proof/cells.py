@@ -6,6 +6,7 @@ Container [0,Lc]^2 with Lc = LG / 2^32.  Cell index = row*5 + col, row 0 = botto
               little square [C,B0]^2 each (split along the diagonal)
   interior  : 3x3 block of S x S squares, S = 0.707 (2 S^2 < 1, so the diameter is < 1)
 All four bands are images of the bottom band under the symmetries of the square."""
+if not __debug__: raise RuntimeError('the checks in this file are assert statements: do not run Python with -O or PYTHONOPTIMIZE')
 import math
 from fractions import Fraction as Fr
 G = 32; ONE = 1 << G; HALF = 1 << (G - 1)

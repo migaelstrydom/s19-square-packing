@@ -21,6 +21,7 @@ So it suffices that  G := N - L* M >= 0  on the leaf (and M > 0).  G = 0 at Wain
 Each chain inequality needs the separating edge of each contact to be one of the listed ones; that is
 certified from the leaf's octagons (every other edge is shown unable to separate).
 """
+if not __debug__: raise RuntimeError('the checks in this file are assert statements: do not run Python with -O or PYTHONOPTIMIZE')
 import sys, math
 from mpmath import iv, mp
 iv.prec = 90
@@ -255,9 +256,9 @@ def x0max_of(LGv):
     """upper bound of Lc - sqrt(19); also checks Lc > L*"""
     assert (I(LGv) / G32 - LS).a > 0
     return (I(LGv) / G32 - iv.sqrt(19)).b
-def leaf_test(sq, verbose=False, x0max=None):
+def leaf_test(sq, x0max, verbose=False):
     """sq: dict W-id -> dict(x, y, s (=x+y), d (=x-y): intervals in real units; th: interval of the angle (radians, representative near 0 or 45deg))"""
-    x0max = I(0.53) if x0max is None else I(x0max)
+    x0max = I(x0max)                 # no default: it must come from the instance's container side (x0max_of)
     # 1. contact types
     for (A, B, listed) in CONTACTS:
         dx = sq[A]['x'] - sq[B]['x']; dy = sq[A]['y'] - sq[B]['y']
@@ -328,5 +329,5 @@ if __name__ == '__main__':
         for i, leaf in enumerate(read_leaves(path)):
             sq = squares_from_leaf(leaf)
             if sq is None: print(path, 'leaf', i, 'FAIL: angle window not of the expected form'); continue
-            ok, worst, msg = leaf_test(sq, verbose='-v' in sys.argv)
+            ok, worst, msg = leaf_test(sq, x0max_of(leaf['LG']), verbose='-v' in sys.argv)
             print(path.split('/')[-1], 'leaf', i, 'PASS' if ok else 'FAIL', msg, '' if worst is None else f'(min derivative bound {float(worst):.4f})')

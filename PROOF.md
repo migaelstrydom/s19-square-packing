@@ -13,8 +13,9 @@ arithmetic, followed by a rigorous local analysis around Wainwright's packing.
 
 ## 0. Status — read this first
 
-* This is a **computer-assisted proof that has not been reviewed by anyone outside this project and is
-  not formalised.**
+* This is a **computer-assisted proof that has not been reviewed by any person outside this project and
+  is not formalised.** Two AI systems of other families reviewed `v1.0`; their reports and the resulting
+  fixes are in `reviews/`.
 * **Certificates.** The search engine `src/sqx.c` is *not* trusted. Every run writes a certificate (a
   binary trace of every operation that changes its exact state, specified in
   [`proof/CERTIFICATE.md`](proof/CERTIFICATE.md)), which is piped into an independent checker
@@ -403,7 +404,9 @@ real-analytic except across the hypersurfaces where one of the nine *kink argume
 
 So `M > 0` and `G(0, α) ≥ 0` whenever `cos α ≥ 1/2`. The formulas for `M` and `N` are proved symbolically
 *for the function `Gfun` that the interval test evaluates* (`endgame.zero_face_identity` runs the same
-code on `sympy` expressions, for all options, sign patterns and symbolic constants); the last equality
+code on `sympy` expressions, for all four options, symbolic constants and the two uniform sign patterns; these suffice, because on
+the zero face every sign-dependent term carries a factor `sin 0 = 0` and the two patterns exercise both
+branches of the lever terms); the last equality
 is a two-line polynomial identity in `c` (also checked there). (This is the one direction in which the bound is flat to first order:
 rotating the cluster {11, 13, 14} rigidly by `α` costs only `N/M − L* ≈ 0.31 α²`.)
 
@@ -477,15 +480,15 @@ The run in `results/` (Apple M-series, 9 workers):
 | step | runs | certificate records | certificate size | engine CPU | checker CPU |
 |---|---|---|---|---|---|
 | capacity | 3 | 2,319 | 14 kB | 0 s | 0 s |
-| census | 22,472 | 267,483,982 | 4.24 GB | 3,775 s | 549 s |
+| census | 22,472 | 267,483,982 | 4.24 GB | 3,786 s | 541 s |
 | hard | 6 | 514,633 | 7.9 MB | 31 s | 3 s |
-| capture (W, A, B) | 121 | 16,621,683 | 247 MB | 1,467 s | 161 s |
-| **total** | 22,602 | 284,622,617 | 4.50 GB | 5,273 s | 713 s |
+| capture (W, A, B) | 121 | 16,621,683 | 247 MB | 1,471 s | 162 s |
+| **total** | 22,602 | 284,622,617 | 4.50 GB | 5,288 s | 706 s |
 
 All verdicts, engine statistics, capture tallies and slope margins are identical to those of the last run
-made before certificates were introduced (not included here). The run in `results/` is the second
-certified run, started from an empty `results/` directory; it reproduced every certificate of the first
-byte for byte (identical SHA-256 values). With `zstd -3` the certificates shrink to about 45–70% of their size (census samples ≈ 68%), i.e. roughly 3 GB in total.
+made before certificates were introduced (not included here). The run in `results/` was made with the code of this revision, from an empty `results/`
+directory; it reproduced every certificate of the earlier certified runs (including that of `v1.0`) byte for
+byte (identical SHA-256 values). With `zstd -3` the certificates shrink to about 45–70% of their size (census samples ≈ 68%), i.e. roughly 3 GB in total.
 
 **Second platform.** The whole pipeline and the controls were also run on Linux x86-64 (gcc 12.2.0, Python 3.12,
 4 cores; record in `results/linux-x86_64/`). It ends with `ALL STEPS PASSED` and the same outcome: 22,466 / 6 / 3 in the

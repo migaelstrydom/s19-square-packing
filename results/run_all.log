@@ -14,14 +14,14 @@ certificates capacity: 3 runs, 2,319 records, 0.000 GB, cpu engine 0 s, checker 
 === capacity done (0 s)
 === census
 classes 22475 deferred to capture: {29011711: 'W', 24832959: 'A', 24899259: 'B'}
- .. 4000 65 s
- .. 8000 136 s
- .. 12000 211 s
- .. 16000 407 s
- .. 20000 407 s
-census: {'INFEASIBLE': 22466, 'OPEN': 6, 'DEFERRED': 3} wall 606 s
-certificates census: 22472 runs, 267,483,982 records, 4.244 GB, cpu engine 3775 s, checker 549 s
-=== census done (608 s)
+ .. 4000 64 s
+ .. 8000 134 s
+ .. 12000 210 s
+ .. 16000 405 s
+ .. 20000 405 s
+census: {'INFEASIBLE': 22466, 'OPEN': 6, 'DEFERRED': 3} wall 602 s
+certificates census: 22472 runs, 267,483,982 records, 4.244 GB, cpu engine 3786 s, checker 541 s
+=== census done (604 s)
 === hard
   class 16631679 ####./##.##/#...#/##.##/#####: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=59845 kills=4930 splits=4440 vfail=0
   class 16635774 ####./##.##/#.#.#/##.##/.####: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=51676 kills=3598 splits=4147 vfail=0
@@ -105,8 +105,8 @@ certificates hard: 6 runs, 514,633 records, 0.008 GB, cpu engine 31 s, checker 3
   W L2 sq14:[ 40.00, 41.50] sq19:[ 52.00, 56.00]  INFEASIBLE
   W L2 sq14:[ 40.00, 41.50] sq19:[ 56.00, 60.00]  INFEASIBLE
   W L2 sq14:[ 40.00, 41.50] sq19:[ 60.00, 90.00]  INFEASIBLE
-capture class W (mask 29011711): {'INFEASIBLE': 44, 'CAPTURED': 25, 'SPLIT': 4}  CLOSED  (267 s)
-certificates capture_W: 73 runs, 11,097,187 records, 0.163 GB, cpu engine 1041 s, checker 112 s
+capture class W (mask 29011711): {'INFEASIBLE': 44, 'CAPTURED': 25, 'SPLIT': 4}  CLOSED  (265 s)
+certificates capture_W: 73 runs, 11,097,187 records, 0.163 GB, cpu engine 1045 s, checker 113 s
   A L1 sq14:[  0.00, 30.00]                       INFEASIBLE
   A L1 sq14:[ 30.00, 32.00]                       INFEASIBLE
   A L1 sq14:[ 32.00, 34.00]                       INFEASIBLE
@@ -158,6 +158,6 @@ certificates capture_A: 17 runs, 2,316,025 records, 0.034 GB, cpu engine 260 s, 
   B L2 sq14:[ 40.00, 41.50] sq19:[ 56.00, 60.00]  INFEASIBLE
   B L2 sq14:[ 40.00, 41.50] sq19:[ 60.00, 90.00]  INFEASIBLE
 capture class B (mask 24899259): {'INFEASIBLE': 21, 'CAPTURED': 9, 'SPLIT': 1}  CLOSED  (94 s)
-certificates capture_B: 31 runs, 3,208,471 records, 0.050 GB, cpu engine 167 s, checker 21 s
-=== capture done (447 s)
+certificates capture_B: 31 runs, 3,208,471 records, 0.050 GB, cpu engine 166 s, checker 21 s
+=== capture done (445 s)
 ALL STEPS PASSED: s(19) = 3 + 4*sqrt(2)/3 (subject to the correctness of this code; see PROOF.md)

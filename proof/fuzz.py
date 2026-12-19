@@ -9,6 +9,7 @@ checker must never print ACCEPT INFEASIBLE, and whenever it prints ACCEPT OPEN t
 its leaf boxes (checked in Q(sqrt 2)).  Random corruption is not an adversary: this supports soundness, it does
 not prove it.  Writes results/controls/fuzz.json.
 """
+if not __debug__: raise RuntimeError('the checks in this file are assert statements: do not run Python with -O or PYTHONOPTIMIZE')
 import sys, os, random, json, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'proof'))
@@ -89,9 +90,10 @@ def work(seed):
 def run_case(ci, N):
     inst, data, restrict, P = setup(ci); hdr, recs = T.parse(data)
     genuine = C.check(inst, data, restrict, os.path.join(WK, 'g.leaf'))[2]
+    assert genuine.startswith('ACCEPT OPEN'), 'the genuine certificate must be accepted before mutating it: ' + genuine
     cnt = collections.Counter(); bad = []
     with ProcessPoolExecutor(int(os.environ.get('NW', 8)), initializer=_init, initargs=(ci, 0)) as ex:   # 0 = END's claim code for INFEASIBLE
-        for kind, out, seed in ex.map(work, range(1000 * ci, 1000 * ci + N), chunksize=4):
+        for kind, out, seed in ex.map(work, range(100000 * ci, 100000 * ci + N), chunksize=4):
             cnt[(kind, out)] += 1
             if out.startswith('UNSOUND'): bad.append((kind, out, seed))
     tot = collections.Counter()
@@ -107,4 +109,5 @@ if __name__ == '__main__':
         r = run_case(ci, N); res[f'case {ci}'] = r; ok &= r['passed']
         print(('PASS' if r['passed'] else 'FAIL'), f"case {ci}: class {r['cls']}, window {r['window']}: {r['outcomes']}"); sys.stdout.flush()
     json.dump(res, open(os.path.join(ROOT, 'results', 'controls', 'fuzz.json'), 'w'), indent=1)
+    if ok: __import__('shutil').rmtree(WK)           # scratch files; kept (with the BAD_* traces) on failure
     sys.exit(0 if ok else 1)

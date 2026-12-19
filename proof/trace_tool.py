@@ -5,6 +5,7 @@ Not part of the trusted base: used by proof/controls.py to build mutated certifi
     python proof/trace_tool.py stats TRACE        record counts by type
     python proof/trace_tool.py dump TRACE [N]     the first N records in text form
 """
+if not __debug__: raise RuntimeError('the checks in this file are assert statements: do not run Python with -O or PYTHONOPTIMIZE')
 import sys
 
 NAMES = {1: 'PUSH', 2: 'WCAP', 3: 'WEMPTY', 4: 'CUT', 5: 'KILL', 6: 'HALVE', 7: 'BRPOS', 8: 'BCAP', 9: 'BEMPTY',

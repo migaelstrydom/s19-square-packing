@@ -92,9 +92,10 @@ static int ceil_div_capped(i128 num, i64 d, i64 *out)
     return 1;
 }
 
-/* floor(sqrt(N)) exactly, by Newton's method from above. */
+/* floor(sqrt(N)) exactly, by Newton's method from above.  Requires N < 2^126 (callers pass at most 2^77). */
 static u128 isqrt(u128 N)
 {
+    if (N >> 126) fail("internal: isqrt range");
     if (N < 2) return N;
     int bits = 0;
     while (bits < 128 && (N >> bits) != 0) bits++;
@@ -271,7 +272,7 @@ static u64 rd_u(void)
 static i64 rd_s(void)  /* zigzag */
 {
     u64 u = rd_u();
-    return (i64)(u >> 1) ^ -(i64)(u & 1);
+    return (i64)((u >> 1) ^ (0 - (u & 1)));
 }
 
 static int rd_idx(u64 limit, const char *what)  /* an index field that must be < limit */
@@ -663,7 +664,8 @@ static int parse_int(const char **p, i64 max, i64 *out)
     i64 v = 0;
     int nd = 0;
     while (*s >= '0' && *s <= '9') {
-        if (++nd > 19 || v > (max - (*s - '0')) / 10) return 0;
+        int d = *s - '0';
+        if (++nd > 19 || d > max || v > (max - d) / 10) return 0;
         v = 10 * v + (*s++ - '0');
     }
     if (nd == 0) return 0;
@@ -732,7 +734,7 @@ static void parse_windows(const char *arg)
             fail("bad -r token");
         if (o < 0 || o >= NO || lo < 0 || !(lo < hi) || hi > K23) fail("-r: window out of range");
         klo[o] = lo; khi[o] = hi;
-        if (*p == ',') p++;
+        if (*p == ',' && *++p == 0) fail("bad -r token");   /* no trailing comma */
     }
 }
 

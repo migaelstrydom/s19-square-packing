@@ -33,3 +33,8 @@ Ambiguities reported by the checker author and how they were resolved (spec unch
 5. §1.1: instance tokens are optional `-` plus decimal digits; the instance file is limited to 64 KiB.
 6. §1.2: a window for an owner `>= NO` is rejected.
 7. `STATS records=` excludes `END`, i.e. equals `END`'s count.
+
+Later changes to the checker. After the external reviews of `v1.0` (`reviews/`), the engine's author
+made four small edits to `check/sqcheck.c`, all in input parsing and helpers and none in a geometric
+test: `parse_int` now rejects a digit above `max`, a trailing comma in `-r` is rejected, `isqrt`
+guards its range, and `rd_s` does its XOR on unsigned values.

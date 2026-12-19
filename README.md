@@ -26,6 +26,7 @@ computation, unreviewed as a proof.** Read section 0 of [PROOF.md](PROOF.md) bef
 | `results/` | output of the run described in PROOF.md (`work/` holds leaf dumps and instances) |
 | `data/wainwright19.json` | Wainwright's packing, exact coordinates |
 | `explore/` | exploratory scripts (numerical probes, prototypes); not part of the proof |
+| `reviews/` | two external AI reviews of `v1.0` and what was done about each finding |
 | `CREDITS.md` | people, AI assistance, prior work and what was read of it |
 | `LICENSE`, `requirements.txt` | Apache-2.0; pinned Python packages |
 
@@ -45,7 +46,7 @@ the result files.
 ## Result of the run in `results/`
 
 Every result below was accepted by the checker from the engine's certificates (284.6 M records, 4.5 GB;
-engine 5,273 CPU-s, checker 713 CPU-s). Not reviewed by outsiders, not formalised.
+engine 5,288 CPU-s, checker 706 CPU-s). Not reviewed by any person outside the project, not formalised.
 
 The run was repeated on Linux x86-64 with gcc (`results/linux-x86_64/`): different certificates, all accepted
 by the checker, same outcome.
