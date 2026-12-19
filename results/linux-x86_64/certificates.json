@@ -1,0 +1,50 @@
+{
+ "capacity": {
+  "runs": 3,
+  "records": 2319,
+  "bytes": 13818,
+  "cpu_engine": 0.1,
+  "cpu_check": 0.0,
+  "sha256_of_sorted_run_hashes": "dac6823ce24714be4b9df0834b80e2b4331ec162b4ce22f445f5eef67f99140e"
+ },
+ "census": {
+  "runs": 22472,
+  "records": 267481941,
+  "bytes": 4244417351,
+  "cpu_engine": 30312.9,
+  "cpu_check": 4519.6,
+  "sha256_of_sorted_run_hashes": "64bd09fb0da7c55276c3a59a9863dbdf5fee7aec8e8bc959cd3768e7fc3f048c"
+ },
+ "hard": {
+  "runs": 6,
+  "records": 514632,
+  "bytes": 7935439,
+  "cpu_engine": 279.5,
+  "cpu_check": 36.5,
+  "sha256_of_sorted_run_hashes": "102334974527c113312f0f16dc98cac9677dae66e47dd207ab28f3e4ed6e527b"
+ },
+ "capture_W": {
+  "runs": 73,
+  "records": 11097313,
+  "bytes": 163287730,
+  "cpu_engine": 11012.1,
+  "cpu_check": 1247.8,
+  "sha256_of_sorted_run_hashes": "1c15199edec44bb98a692d27ff7b8b20d40649b02413163833bdfe9c149a0c0b"
+ },
+ "capture_A": {
+  "runs": 17,
+  "records": 2316030,
+  "bytes": 34174465,
+  "cpu_engine": 2941.5,
+  "cpu_check": 326.9,
+  "sha256_of_sorted_run_hashes": "2651be9fc12be84d4eb2135cd79a92f4bb5e585834da85d65c40d9cea735013b"
+ },
+ "capture_B": {
+  "runs": 31,
+  "records": 3208457,
+  "bytes": 49770910,
+  "cpu_engine": 1587.2,
+  "cpu_check": 230.7,
+  "sha256_of_sorted_run_hashes": "600dac32afd2d848ec2b872ea97bac1836abfe2bb50a71d07a9c539e31600c58"
+ }
+}

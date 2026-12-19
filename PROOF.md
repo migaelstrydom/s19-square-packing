@@ -487,6 +487,14 @@ made before certificates were introduced (not included here). The run in `result
 certified run, started from an empty `results/` directory; it reproduced every certificate of the first
 byte for byte (identical SHA-256 values). With `zstd -3` the certificates shrink to about 45–70% of their size (census samples ≈ 68%), i.e. roughly 3 GB in total.
 
+**Second platform.** The whole pipeline and the controls were also run on Linux x86-64 (gcc 12.2.0, Python 3.12,
+4 cores; record in `results/linux-x86_64/`). It ends with `ALL STEPS PASSED` and the same outcome: 22,466 / 6 / 3 in the
+census, the same six classes closed by the hard step, and the same tallies for `W`, `A`, `B` (44/25/4, 12/5, 21/9/1).
+The certificates differ from those of the Mac run (284,620,692 records instead of 284,622,617), as expected from
+the remark below, and the checker accepted all of them. That machine is about nine times slower per core
+(engine 46,133 CPU-s, checker 6,362 CPU-s). The first attempt there stopped in the census because two runs hit a
+30-minute wall-clock limit, which has since been removed (`CENSUS_TIMEOUT` in `proof/run_all.py`).
+
 The engine is deterministic for a given compiler and platform. Floating point steers its search, so
 another platform may produce a *different* certificate (and in principle leave a different set of
 classes for the "hard" step); that does not matter for soundness, since only certificates the checker
@@ -512,6 +520,10 @@ Evidence for correctness beyond the arguments above:
   and on class `A` with angle windows containing the known packings, the pipeline never reports
   `INFEASIBLE`, and the checker's leaf boxes contain the exact packings;
 
+* **fuzz control** (`proof/fuzz.py`, `results/controls/fuzz.json`): 2,600 randomly corrupted certificates of
+  three windows that contain a known packing; the checker never accepted one as `INFEASIBLE`, and every
+  one it accepted as `OPEN` still had the exact packing inside its leaf boxes. Random corruption is not an
+  adversary, so this supports the checker's soundness without proving it;
 * feasible instances were never reported `INFEASIBLE` in testing (patterns at `L = 5.0, 5.1`; the
   class of `W` at `Lc`), and with a known packing supplied as a witness the engine's rows always kept
   the witness;
@@ -522,5 +534,5 @@ Evidence for correctness beyond the arguments above:
 
 Not done: review of the checker, of `CERTIFICATE.md` and of section 6 by people outside this project;
 formal verification (of the checker, or of the endgame); a re-implementation of the endgame
-(`proof/endgame.py` is still trusted as written); a run on a second platform/compiler. `explore/` contains the exploratory scripts that led
+(`proof/endgame.py` is still trusted as written). `explore/` contains the exploratory scripts that led
 here; they are not part of the proof.

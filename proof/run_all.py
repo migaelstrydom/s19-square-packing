@@ -122,9 +122,13 @@ def step_capacity():
         out[c] = dict(verdict=r, engine=info, cert=cert); print(f'  two centres in cell {c}: {r} (checker)  engine: {info}'); assert r == 'INFEASIBLE'
     dump('capacity.json', out); certsum('capacity', [v['cert'] for v in out.values()])
 
+# No wall-clock limit by default: the engine's own node limit bounds every run, and a wall-clock limit would make the
+# outcome depend on the machine's speed.  With CENSUS_TIMEOUT=<seconds> a run that is cut off counts as not excluded
+# and goes to the 'hard' step like an OPEN class (sound: only the checker's INFEASIBLE excludes a class).
+CENSUS_TIMEOUT = float(os.environ['CENSUS_TIMEOUT']) if os.environ.get('CENSUS_TIMEOUT') else None
 def _census_job(m):
     lay = Layout(LG_of('star')); inst = os.path.join(WORK, f'cen_{m}.txt'); lay.write(inst, cells_of(m)); t0 = time.time()
-    r, info, cert = sqx(inst, ARGS_ROOT, name=f'cen_{m}', timeout=1800); os.remove(inst)
+    r, info, cert = sqx(inst, ARGS_ROOT, name=f'cen_{m}', timeout=CENSUS_TIMEOUT); os.remove(inst)
     return m, r, round(time.time() - t0, 2), info, cert
 
 def step_census():
@@ -144,7 +148,7 @@ def step_census():
     cnt = {}
     for v in res.values(): cnt[v[0]] = cnt.get(v[0], 0) + 1
     print('census:', cnt, 'wall', round(time.time() - t0), 's')
-    assert set(cnt) <= {'INFEASIBLE', 'OPEN', 'ABORTED', 'DEFERRED'}, 'a certificate was rejected or a run failed'
+    assert set(cnt) <= {'INFEASIBLE', 'OPEN', 'ABORTED', 'TIMEOUT', 'DEFERRED'}, 'a certificate was rejected or a run failed'
     dump('census.json', res); certsum('census', [v[3] for v in res.values() if len(v) > 3])
 
 def _hard_job(m):

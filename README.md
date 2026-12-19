@@ -17,6 +17,7 @@ computation, unreviewed as a proof.** Read section 0 of [PROOF.md](PROOF.md) bef
 | `proof/CERTIFICATE.md` | certificate format, checker obligations, and the theorem acceptance implies |
 | `proof/INDEPENDENCE.md` | who wrote what, from what |
 | `proof/controls.py` | negative/positive controls for the checker (`results/controls/`) |
+| `proof/fuzz.py` | fuzz control: corrupted certificates of feasible cases are never accepted as infeasible (`results/controls/fuzz.json`) |
 | `check/refcheck.py`, `proof/trace_tool.py` | slow reference checker and trace decoder (testing only) |
 | `proof/cells.py` | the 25 cells, exact tiling and symmetry checks |
 | `proof/endgame.py` | the rigorous local test around Wainwright's packing (interval arithmetic) |
@@ -33,6 +34,7 @@ computation, unreviewed as a proof.** Read section 0 of [PROOF.md](PROOF.md) bef
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
     .venv/bin/python proof/run_all.py          # needs a C compiler with __int128 and zstd only with CERT_STORE; ≈ 20 min on 9 cores
     .venv/bin/python proof/controls.py         # controls: mutated certificates must be rejected
+    .venv/bin/python proof/fuzz.py             # fuzz control on feasible cases (≈ 35 min)
     sh proof/manifest.sh                       # rewrites results/MANIFEST.sha256 (hashes of sources and results)
 
 It ends with `ALL STEPS PASSED` if every step succeeds. Set `NW` to change the number of workers. Every engine
@@ -44,6 +46,9 @@ the result files.
 
 Every result below was accepted by the checker from the engine's certificates (284.6 M records, 4.5 GB;
 engine 5,273 CPU-s, checker 713 CPU-s). Not reviewed by outsiders, not formalised.
+
+The run was repeated on Linux x86-64 with gcc (`results/linux-x86_64/`): different certificates, all accepted
+by the checker, same outcome.
 
 * Upper bound: Wainwright's packing verified exactly.
 * 25 cells cover the centre box; no cell can hold two centres.

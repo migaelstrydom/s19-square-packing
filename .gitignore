@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 .archive/
 certs/
+results/controls/fuzz_work/
+*.trc

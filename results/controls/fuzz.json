@@ -1,0 +1,106 @@
+{
+ "case 0": {
+  "cls": "W",
+  "packing": "data/wainwright19.json",
+  "window": "13:k:4121731:4266877",
+  "records": 310926,
+  "genuine": "ACCEPT OPEN leaves=1",
+  "variants": 1200,
+  "outcomes": {
+   "reject": 1017,
+   "accept-open-ok": 183
+  },
+  "by_kind": {
+   "bit: accept-open-ok": 27,
+   "bit: reject": 60,
+   "cut2kill: reject": 97,
+   "delete: accept-open-ok": 15,
+   "delete: reject": 74,
+   "drops: accept-open-ok": 2,
+   "drops: reject": 75,
+   "dup: accept-open-ok": 13,
+   "dup: reject": 85,
+   "endclaim: reject": 91,
+   "open2dead: reject": 84,
+   "splicekill: reject": 65,
+   "swap: accept-open-ok": 53,
+   "swap: reject": 32,
+   "trunc: reject": 82,
+   "tweak: accept-open-ok": 63,
+   "tweak: reject": 210,
+   "tweakbig: accept-open-ok": 10,
+   "tweakbig: reject": 62
+  },
+  "unsound": [],
+  "passed": true
+ },
+ "case 1": {
+  "cls": "A",
+  "packing": "data/class_A_example.json",
+  "window": "13:k:4121731:4266877",
+  "records": 254778,
+  "genuine": "ACCEPT OPEN leaves=1",
+  "variants": 700,
+  "outcomes": {
+   "reject": 591,
+   "accept-open-ok": 109
+  },
+  "by_kind": {
+   "bit: accept-open-ok": 7,
+   "bit: reject": 30,
+   "cut2kill: reject": 51,
+   "delete: accept-open-ok": 9,
+   "delete: reject": 47,
+   "drops: accept-open-ok": 1,
+   "drops: reject": 47,
+   "dup: accept-open-ok": 18,
+   "dup: reject": 35,
+   "endclaim: reject": 51,
+   "open2dead: reject": 57,
+   "splicekill: reject": 47,
+   "swap: accept-open-ok": 36,
+   "swap: reject": 15,
+   "trunc: reject": 44,
+   "tweak: accept-open-ok": 35,
+   "tweak: reject": 127,
+   "tweakbig: accept-open-ok": 3,
+   "tweakbig: reject": 40
+  },
+  "unsound": [],
+  "passed": true
+ },
+ "case 2": {
+  "cls": "W",
+  "packing": "data/wainwright19.json",
+  "window": "13:k:4194304:4194305",
+  "records": 310386,
+  "genuine": "ACCEPT OPEN leaves=1",
+  "variants": 700,
+  "outcomes": {
+   "reject": 607,
+   "accept-open-ok": 93
+  },
+  "by_kind": {
+   "bit: accept-open-ok": 9,
+   "bit: reject": 39,
+   "cut2kill: reject": 40,
+   "delete: accept-open-ok": 8,
+   "delete: reject": 36,
+   "drops: reject": 37,
+   "dup: accept-open-ok": 16,
+   "dup: reject": 46,
+   "endclaim: reject": 53,
+   "open2dead: reject": 49,
+   "splicekill: reject": 55,
+   "swap: accept-open-ok": 32,
+   "swap: reject": 21,
+   "trunc: reject": 56,
+   "tweak: accept-open-ok": 20,
+   "tweak: reject": 133,
+   "tweakbig: accept-open-ok": 8,
+   "tweakbig: reject": 42
+  },
+  "unsound": [],
+  "passed": true
+ }
+}
